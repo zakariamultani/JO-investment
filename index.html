@@ -26,6 +26,34 @@ button,input,select,textarea{font-family:inherit}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.028em;line-height:1.1;color:var(--navy)}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== INDUSTRIES DROPDOWN ===== */
+nav ul li.dd{display:flex;align-items:center;gap:4px}
+nav ul li.dd>a{align-self:center;line-height:normal}
+@media(min-width:821px){nav ul li.dd{position:relative}.dd-m{top:calc(100% + 22px)!important}body nav ul li.dd .dd-m a{color:#141c4a!important;border:0!important}body nav ul li.dd .dd-m a:hover{color:#a8262c!important}nav ul{align-items:center}nav ul li.dd{height:30px}nav ul li.dd>a,.dd-t{position:relative;top:1px}.dd-t{padding:0 4px;height:30px}}
+.dd-t{align-self:center}
+.dd-t{background:none;border:0;padding:6px 4px;cursor:pointer;color:var(--ink);display:grid;place-items:center}
+.dd-t svg{transition:transform .3s}
+li.dd.open .dd-t svg{transform:rotate(180deg)}
+body.ishome nav:not(.sc) .dd-t{color:#fff}
+.dd-m{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:18px;background:#fffffffa;border:1px solid var(--line);box-shadow:0 40px 70px -30px #141c4a66;position:absolute;left:50%;top:calc(100% + 6px);width:270px;transform:translate(-50%,8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .3s,visibility .25s;text-align:left}
+li.dd.open .dd-m{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.dd-g h4{font:700 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+nav ul li.dd .dd-m a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;border:0;font:500 14px/1.35 Inter;color:var(--navy);text-transform:none;letter-spacing:0;transition:color .2s,transform .2s}
+nav ul li.dd .dd-m a:hover{color:var(--red);background:#a8262c0f}
+nav ul li.dd .dd-m a b{font:700 11px Inter;letter-spacing:.1em;color:var(--red);width:18px}
+nav ul li.dd .dd-m a.dd-h{font:700 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--red);padding:0 0 8px}
+@media(max-width:820px){
+ nav ul li.dd{flex-wrap:wrap;position:relative}
+ nav ul li.dd>a{flex:1}
+ .dd-t,body.ishome nav:not(.sc) .dd-t{color:#fff;width:44px;height:44px}
+ .dd-t svg{width:16px;height:16px}
+ .dd-m,li.dd.open .dd-m{position:static;transform:none;width:100%;display:none;padding:2px 0 14px;background:none;border:0;box-shadow:none;opacity:1;visibility:visible;pointer-events:auto;flex-basis:100%}
+ li.dd.open .dd-m{display:flex}
+ body nav ul li.dd .dd-m a{color:#ffffffd0!important;font:400 17px/1.35 Inter!important;padding:9px 0!important;background:none!important}
+ body nav ul li.dd .dd-m a b{color:#f6d08a}
+ body nav ul li.dd .dd-m a.dd-h{color:#f6d08a!important;font:700 11px Inter!important;letter-spacing:.14em}
+}
 </style>
 </head>
 <body>
@@ -50,7 +78,7 @@ nav ul a:hover,nav ul a.on{color:var(--red);border-color:var(--red)}
 .view.on{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .wrap{max-width:1160px;margin:auto}
-section{padding:clamp(70px,10vw,120px) 5vw;position:relative}
+section{padding:clamp(44px,6vw,76px) 5vw;position:relative}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .eyebrow::after{content:"";width:46px;height:1px;background:var(--red)}
 h2{font-size:clamp(30px,4.4vw,54px)}
@@ -156,6 +184,7 @@ h2 em,h1 em{font-style:italic;color:var(--red)}
 .person .av svg{width:50%;fill:#b6b2c4}
 .person b{display:block;font-size:16px;color:var(--navy)}
 .person span{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--red)}
+.person .av.ph{width:120px;height:120px;overflow:hidden;background:#fff;box-shadow:0 10px 26px -14px #141c4a99;border:1px solid var(--line)}.person .av.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .person small{display:block;margin-top:8px;color:var(--mute);font-size:13px}
 @media(max-width:900px){.founder{grid-template-columns:1fr;padding:24px}.team{grid-template-columns:repeat(2,1fr)}.portrait{max-width:320px}}
 
@@ -335,7 +364,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .hx-strip{display:grid;grid-template-columns:repeat(3,1fr);max-width:1240px;width:100%;margin:0 auto;border-top:1px solid #ffffff1f;animation:fadeup 1s calc(1.3s + var(--ds,0s)) both}
 .hx-strip>div{padding:26px 20px 30px 0}.hx-strip>div+div{padding-left:30px;border-left:1px solid #ffffff1a}
 .hx-strip b{display:block;font:500 clamp(30px,4vw,52px)/1.1 Inter,system-ui,sans-serif;color:#fff}.hx-strip span{font-size:13px;color:#ffffff99;display:block;margin-top:4px;max-width:260px}
-.hx-mq{background:var(--cream);padding:26px 0 18px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hx-mq{background:var(--cream);padding:22px 0 14px;overflow:hidden;border-bottom:1px solid var(--line)}
 .hx-row{display:flex;width:max-content;animation:mq 70s linear infinite}.hx-row.rev{animation-direction:reverse;animation-duration:85s;margin-top:4px}
 .hx-row span{font:italic 500 clamp(40px,6.4vw,92px)/1.15 Inter,system-ui,sans-serif;color:transparent;-webkit-text-stroke:1.2px #141c4a66;padding:0 .35em;white-space:nowrap;display:inline-flex;align-items:center;gap:.7em;transition:color .4s}
 .hx-row span::after{content:"\2726";font:400 .3em Inter;-webkit-text-stroke:0;color:#c9a45c}
@@ -374,7 +403,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .hx-map .arc{stroke-dasharray:420;stroke-dashoffset:420}.hx-map.in .arc{animation:dash 2.2s .3s cubic-bezier(.4,0,.2,1) forwards}.hx-map.in .arc.a2{animation-delay:1.8s}
 .hx-map .nd text{fill:#fff;font:600 13px Inter;letter-spacing:.06em}
 .hx-map .pl{animation:pl 2.6s ease-out infinite}.hx-map .pl.d2{animation-delay:.8s}.hx-map .pl.d3{animation-delay:1.6s}
-.hx-ctas{padding-top:clamp(60px,8vw,100px)}
+.hx-ctas{padding-top:clamp(40px,5vw,64px)}
 .hx-cta2{position:relative;overflow:hidden;border-radius:38px;padding:clamp(54px,8vw,110px) clamp(26px,6vw,80px);text-align:center;color:#fff;background:radial-gradient(700px 360px at 85% 0,#b3262eaa,transparent 70%),radial-gradient(600px 400px at 0 100%,#2c3bb099,transparent 70%),#0b1038;box-shadow:0 50px 90px -40px #141c4acc}
 .hx-cta2 .ar{position:absolute;right:-90px;top:-90px;width:420px;opacity:.9;pointer-events:none}
 .hx-cta2 h2{color:#fff;font-size:clamp(36px,6vw,80px);position:relative}.hx-cta2 h2 em{background:linear-gradient(100deg,#ff9aa0,#f6d08a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -387,11 +416,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 }
 @media (max-width:900px){
  .hx-pan{flex-direction:column;height:auto;gap:14px}
- .hx-p,.hx-p.on{flex:none;height:300px}
+ .hx-p,.hx-p.on{flex:none;height:clamp(300px,50vw,400px)}
+ .hx-p>img[src*="beauty"]{object-position:50% 6%}
  .hx-p>img{opacity:1;transform:none}.hx-p::after,.hx-p:not(.on)::after{background:linear-gradient(180deg,#070b2900 10%,#070b29f2 100%)}
  .hx-vl{display:none}.hx-p .n,.hx-p.on .n{left:22px;transform:none;top:18px}
  .hx-pc{opacity:1;transform:none;left:22px;right:22px;bottom:22px;width:auto}.hx-pc p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px}.hx-pc h3{font-size:24px;margin-bottom:6px}.hx-pc .eyebrow{margin-bottom:6px}.hx-go{margin-top:12px;padding:9px 16px}
 }
+@media (max-width:560px){.hx-p>img[src*="beauty"]{transform:scale(1.3);transform-origin:50% 0}}
 @media (max-width:560px){
  .hx-hero{padding-top:100px}
  .hx-strip{grid-template-columns:1fr}.hx-strip>div,.hx-strip>div+div{padding:18px 0;border-left:0;border-bottom:1px solid #ffffff1a;display:flex;align-items:baseline;gap:18px}.hx-strip b{min-width:110px}.hx-strip span{margin:0}
@@ -421,7 +452,7 @@ body.ishome nav:not(.sc) .menu{color:#fff;border-color:#ffffff66}
 .in-jump button{flex:none;border:1px solid #ffffff2a;background:#ffffff0d;color:#ffffffc4;font:600 12.5px Inter;padding:9px 18px;border-radius:99px;cursor:pointer;transition:all .3s;white-space:nowrap}
 .in-jump button:hover{background:#ffffff1f;color:#fff}
 .in-jump button.on{background:#fff;color:#141c4a;border-color:#fff}
-.in-s{padding:clamp(70px,9vw,120px) 5vw;position:relative;scroll-margin-top:118px;overflow:hidden}
+.in-s{padding:clamp(44px,6vw,76px) 5vw;position:relative;scroll-margin-top:118px;overflow:hidden}
 .in-s.light{background:var(--cream)}.in-s.light.alt{background:var(--cream2)}
 .in-s.hx-dark{background:radial-gradient(800px 480px at 90% 0,#2a1d5a55,transparent 70%),#070b29}
 .in-s.hx-dark.alt{background:radial-gradient(800px 480px at 0 100%,#4a1a2e55,transparent 70%),#0a0f33}
@@ -465,7 +496,7 @@ body.ishome nav:not(.sc) .menu{color:#fff;border-color:#ffffff66}
 }
 
 /* ===== INDUSTRIES v3 ===== */
-.in-bento{background:#070b29;padding:clamp(64px,8vw,110px) 5vw clamp(40px,5vw,70px);position:relative;overflow:hidden}
+.in-bento{background:#070b29;padding:clamp(44px,6vw,72px) 5vw 28px;position:relative;overflow:hidden}
 .in-bento::before{content:"";position:absolute;width:60vw;height:60vw;right:-20vw;top:-30vw;background:radial-gradient(circle,#b3262e44,transparent 65%);pointer-events:none}
 .in-bhead{max-width:1240px;margin:0 auto 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative}
 .in-bhead h2{color:#fff;font-size:clamp(30px,4vw,54px);max-width:640px}.in-bhead .eyebrow{color:#ff9a9e}.in-bhead .eyebrow::after{background:#ff9a9e}
@@ -526,7 +557,7 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(max-width:560px){.in-main .in-co .vs{grid-column:1/-1}}
 
 .mg{display:grid;grid-template-columns:170px 1fr;gap:clamp(24px,4vw,48px);align-items:start;background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(24px,3.5vw,44px);margin-top:34px;box-shadow:0 30px 60px -40px #141c4a40;max-width:980px}
-.mg-av{width:170px;height:170px;border-radius:50%;overflow:hidden;padding:4px;background:linear-gradient(135deg,#141c4a,#a8262c);box-shadow:0 20px 40px -20px #141c4a80}.mg-av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;border:4px solid #fff;display:block}
+.mg-av{width:170px;height:170px;border-radius:50%;overflow:hidden;padding:4px;background:linear-gradient(135deg,#141c4a,#a8262c);box-shadow:0 20px 40px -20px #141c4a80}.mg-av img{width:100%;height:100%;object-fit:cover;object-position:50% 0;background:#fff;border-radius:50%;border:4px solid #fff;display:block}
 .mg h3{font-size:clamp(26px,3vw,36px);margin:8px 0 14px;color:var(--navy);font-weight:600;letter-spacing:-.028em}
 .mg p{color:var(--mute);font-size:16px;line-height:1.75;margin:0 0 12px;max-width:640px}
 .mg-t{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.mg-t span{font:600 12.5px Inter;padding:8px 14px;border-radius:99px;background:var(--cream2);color:var(--navy)}
@@ -553,9 +584,19 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .hx-map .nd text{font-size:12px}
 @media(max-width:900px){.hx-world{inset:auto;left:-80%;top:4%;width:260%;height:auto}.hx-map{padding:12px;border-radius:24px}.hx-tag{left:18px;top:14px;font-size:10px}.hx-map .nd text{font-size:16px}.hx-map .sa{font-size:16px}}
 
+.mgl{display:grid;gap:22px;margin-top:30px;max-width:1000px}
+.mgl .mg{margin-top:0;grid-template-columns:200px 1fr;align-items:start}
+.mg-ph{width:200px;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -22px #141c4a80;border:1px solid var(--line)}
+.mg-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mg-cos{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mg-co{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid var(--line);border-radius:14px;background:var(--cream);font:500 13.5px Inter;color:var(--navy);text-decoration:none;transition:border-color .3s,transform .3s}
+.mg-co:hover{border-color:var(--red);transform:translateY(-2px)}
+.mg-co .lg{width:44px;height:34px;border-radius:9px;background:#fff;display:grid;place-items:center;padding:3px;overflow:hidden;flex:none}.mg-co img{max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:700px){.mgl .mg{grid-template-columns:1fr}.mg-ph{width:150px}}
+
 /* ===== ABOUT v2 ===== */
 .ab-what{background:var(--cream)}
-.ab-vmv{padding:clamp(70px,9vw,120px) 5vw}
+.ab-vmv{padding:clamp(44px,6vw,76px) 5vw}
 .ab-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
 .ab-card{position:relative;overflow:hidden;padding:36px 32px 38px;border-radius:28px;background:linear-gradient(160deg,#ffffff16,#ffffff05);border:1px solid #ffffff24;backdrop-filter:blur(10px);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .5s}
 .ab-card::after{content:"";position:absolute;inset:auto -30% -50% -30%;height:70%;background:radial-gradient(closest-side,#c23a3f55,transparent);opacity:0;transition:opacity .5s;pointer-events:none}
@@ -565,7 +606,7 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .ab-card h3{font-size:28px;margin-bottom:14px}.ab-card p{color:#ffffffb8;font-size:15.5px;line-height:1.75}
 .ab-vals{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}.ab-vals li{padding:10px 20px;border-radius:99px;border:1px solid #ffffff30;background:#ffffff10;font:600 14px Inter;color:#fff}
 .ab-vals li::before{content:none}
-.ab-founder{background:var(--cream2);padding:clamp(70px,9vw,120px) 5vw}
+.ab-founder{background:var(--cream2);padding:clamp(44px,6vw,76px) 5vw}
 .ab-fg{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,90px);align-items:center}
 .ab-ph{position:relative;max-width:460px;width:100%;justify-self:center}
 .ab-pf{border-radius:30px;overflow:hidden;background:#fff;aspect-ratio:1;box-shadow:0 50px 80px -40px #141c4acc;border:1px solid var(--line)}.ab-pf img{width:100%;height:100%;object-fit:cover;display:block}
@@ -613,10 +654,10 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .hx-badge text{font:600 9.4px Inter;fill:#ffffffd9}
 .hx-badge .rot{transform-origin:60px 60px;animation:spin 24s linear infinite}
 .hx-btn{translate:var(--tx,0) var(--ty,0)}
-.hx-rib{background:#070b29;padding:clamp(36px,5vw,64px) 0 clamp(64px,8vw,110px);overflow:hidden;position:relative;z-index:1}
+.hx-rib{background:#070b29;padding:28px 0 clamp(40px,5vw,64px);overflow:hidden;position:relative;z-index:1}
 .hx-rib::before,.hx-rib::after{content:"";position:absolute;top:0;bottom:0;width:12vw;z-index:2;pointer-events:none}
 .hx-rib::before{left:0;background:linear-gradient(90deg,#070b29,transparent)}.hx-rib::after{right:0;background:linear-gradient(270deg,#070b29,transparent)}
-.hx-rr{display:flex;width:max-content;animation:mq 90s linear infinite;margin-bottom:clamp(18px,2vw,28px)}.hx-rr.rev{animation-direction:reverse;animation-duration:110s;margin-bottom:0}
+.hx-rr{display:flex;width:max-content;animation:mq 90s linear infinite;margin-bottom:0}.hx-rr.rev{animation-direction:reverse;animation-duration:110s;margin-bottom:0}
 .hx-rr figure{position:relative;flex:none;height:250px;aspect-ratio:400/343;margin:0 clamp(18px,2vw,28px) 0 0;border-radius:22px;overflow:hidden;border:1px solid #ffffff22;background:#10164a}
 .hx-rr.rev figure{height:200px}
 .hx-rr img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.hx-rr figure:hover img{transform:scale(1.08)}
@@ -652,7 +693,7 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
   <ul id="links">
     <li><a href="#home" data-n="home">Home</a></li>
     <li><a href="#about" data-n="about">About</a></li>
-    <li><a href="#industries" data-n="industries">Industries</a></li>
+    <li class="dd"><a href="#industries" data-n="industries">Industries</a><button class="dd-t" type="button" aria-label="Show all companies" aria-expanded="false"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2l4 4 4-4"/></svg></button><div class="dd-m" id="ddm"></div></li>
     <li><a href="#leadership" data-n="leadership">Leadership</a></li>
     <li><a href="#contact" data-n="contact">Contact</a></li>
   </ul>
@@ -676,19 +717,19 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
         <div class="hx-f f1" style="--z:30px"><div class="hx-c"><img src="images/sx.jpg" alt="" width="800" height="686"><span class="lab">Financial &amp; Strategic</span></div></div>
         <div class="hx-f f2" style="--z:110px"><div class="hx-c"><img src="images/fmcg.jpg" alt="" width="800" height="686"><span class="lab">FMCG</span></div></div>
         <div class="hx-f f3" style="--z:80px"><div class="hx-c"><img src="images/steel.jpg" alt="" width="800" height="686"><span class="lab">Steel</span></div></div>
-        <div class="hx-f f4" style="--z:150px"><div class="hx-chip"><b>16,000+</b>employees across group companies</div></div>
+        <div class="hx-f f4" style="--z:150px"><div class="hx-chip"><b>14,000+</b>employees across group companies</div></div>
       </div></div>
     </div>
     <div class="hx-strip">
-      <div><b data-count="16000" data-suffix="+">16,000+</b><span>Employees across group companies</span></div>
+      <div><b data-count="14000" data-suffix="+">14,000+</b><span>Employees across group companies</span></div>
       <div><b data-count="7">7</b><span>Industry platforms</span></div>
       <div><b>Dubai</b><span>Group headquarters</span></div>
     </div>
   </header>
 
-  <div class="hx-rib" aria-hidden="true"><div class="hx-rr" id="hxr1"></div><div class="hx-rr rev" id="hxr2"></div></div>
+  <div class="hx-rib" aria-hidden="true"><div class="hx-rr" id="hxr1"></div></div>
 
-  <div class="hx-mq" aria-hidden="true"><div class="hx-row" id="hxm1"></div><div class="hx-row rev" id="hxm2"></div></div>
+  <div class="hx-mq" aria-hidden="true"><div class="hx-row" id="hxm1"></div></div>
 
   <section class="hx-about"><div class="wrap hx-ab2">
     <div class="hx-at">
@@ -756,7 +797,7 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
       <div class="hx-pill"><i></i>About Us</div>
       <h1 aria-label="Building Enduring Value Across Industries"><span class="w" style="--i:0"><span>Building</span></span> <span class="w" style="--i:1"><span>Enduring</span></span> <span class="w" style="--i:2"><span>Value</span></span> <span class="w" style="--i:3"><span>Across</span></span> <span class="w" style="--i:4"><span class="gt">Industries.</span></span></h1>
       <p class="hx-lede">Founded by Javed Opgenhaffen, JO Investments has grown into a multi-sector holding company with operations, strategic shareholdings, and business partnerships across the Middle East.</p>
-      <div class="hx-strip in-strip"><div><b data-count="16000" data-suffix="+">16,000+</b><span>Employees across group companies</span></div><div><b data-count="7">7</b><span>Industry platforms</span></div><div><b>Dubai</b><span>Group headquarters</span></div></div>
+      <div class="hx-strip in-strip"><div><b data-count="14000" data-suffix="+">14,000+</b><span>Employees across group companies</span></div><div><b data-count="7">7</b><span>Industry platforms</span></div><div><b>Dubai</b><span>Group headquarters</span></div></div>
     </div>
   </header>
 
@@ -824,17 +865,26 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
     <div style="margin-top:70px" class="reveal"><div class="eyebrow">Board of Directors</div><h2>Our <em>Board</em></h2>
     <p class="lede">Guiding the group's strategy and long-term value creation across its portfolio.</p></div>
     <div class="team board">
-      <div class="person reveal"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4-9 10-9s10 3 10 9z"/></svg></div><b>Javed Opgenhaffen</b><span>Board Member</span></div>
-      <div class="person reveal"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4-9 10-9s10 3 10 9z"/></svg></div><b>Natarajan Muruthur</b><span>Board Member</span></div>
+      <div class="person reveal"><div class="av ph"><img src="images/javed.jpg" alt="Javed Opgenhaffen" loading="lazy" style="object-position:50% 15%"></div><b>Javed Opgenhaffen</b><span>Board Member</span><small>Founder &amp; Chairman</small></div>
+      <div class="person reveal"><div class="av ph"><img src="images/ehte.jpg" alt="Md. Ehte Shamul Islam" loading="lazy" style="object-position:50% 20%"></div><b>Md. Ehte Shamul Islam</b><span>Board Member</span><small>Representative CEO, Steel and Industrial Cables</small></div>
+      <div class="person reveal"><div class="av ph"><img src="images/rafiq.jpg" alt="Rafiquzzaman Bhuiyan" loading="lazy" style="object-position:50% 10%"></div><b>Rafiquzzaman Bhuiyan</b><span>Board Member</span><small>CEO, Ceramic Tiles Division</small></div>
+      <div class="person reveal"><div class="av ph"><img src="images/wilma.jpg" alt="Wilma Ignacio" loading="lazy" style="object-position:50% 20%"></div><b>Wilma Ignacio</b><span>Board Member</span><small>Sales Director, Rosemin Beauty</small></div>
+      <div class="person reveal"><div class="av ph"><img src="images/shahid_a.jpg" alt="Mr. Shahid Ahamed" loading="lazy" style="object-position:50% 10%"></div><b>Mr. Shahid Ahamed</b><span>Board Member</span><small>Director, Oimex Electrode Limited</small></div>
+      <div class="person reveal"><div class="av ph"><img src="images/shahid_k.jpg" alt="Shahid Nawaz Khan" loading="lazy" style="object-position:50% 20%"></div><b>Shahid Nawaz Khan</b><span>Board Member</span><small>Group Advisor</small></div>
+      <div class="person reveal"><div class="av ph"><img src="images/natarajan.jpg" alt="Dr. M. S. Natarajan" loading="lazy" style="object-position:50% 12%"></div><b>Dr. M. S. Natarajan</b><span>Board Member</span><small>General Manager – Finance &amp; Operations</small></div>
       <div class="person reveal"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4-9 10-9s10 3 10 9z"/></svg></div><b>George Stoyanov</b><span>Board Member</span></div>
       <div class="person reveal"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4-9 10-9s10 3 10 9z"/></svg></div><b>Jonathan Ivinson</b><span>Board Member</span></div>
-      <div class="person reveal"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4-9 10-9s10 3 10 9z"/></svg></div><b>Shahid Nawaz Khan</b><span>Board Member</span></div>
     </div>
-    <div style="margin-top:80px" class="reveal"><div class="eyebrow">Management</div><h2>Our <em>Leadership Team</em></h2></div>
-    <article class="mg reveal"><div class="mg-av"><img src="images/natarajan.jpg" alt="Dr. M. S. Natarajan, General Manager, Finance and Operations" width="720" height="720" loading="lazy"></div><div><div class="role">General Manager &ndash; Finance &amp; Operations</div><h3>Dr. M. S. Natarajan</h3>
-      <p>Dr. M. S. Natarajan brings more than 38 years of experience in finance, manufacturing and international business across India, the UAE and West Africa. He began his career on the factory floor and went on to senior roles with multinational companies. At ZAD he leads finance and operations end to end, building disciplined systems for growth.</p>
-      <p>He holds a PhD, an MBA and an M.Com, and has taught Finance and Operations Management at B-Schools. He brings to ZAD a rare blend of academic rigour and hands-on industry leadership.</p>
-      <div class="mg-t"><span>38+ years</span><span>PhD &middot; MBA &middot; M.Com</span><span>India &middot; UAE &middot; West Africa</span></div></div></article>
+    </div>
+    <div style="margin-top:80px" class="reveal"><div class="eyebrow">Advisory Board</div><h2>Operating and advisory leaders <em>across the group platforms.</em></h2></div>
+    <div class="mgl">
+      <article class="mg reveal"><div class="mg-ph"><img src="images/ehte.jpg" alt="Md. Ehte Shamul Islam" loading="lazy" style="object-position:50% 20%"></div><div><div class="role">Representative CEO, Steel and Industrial Cables</div><h3>Md. Ehte Shamul Islam</h3><p>Md. Ehte Shamul Islam leads the steel and industrial cables platform with more than 20 years of experience across production, supply chain, marketing, administration, and international trade. His leadership supports operating discipline, scale, and sustained industrial growth.</p><div class="mg-cos"><a class="mg-co" href="https://www.oimexelectrodes.com" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="images/co/oimex.png" alt="" loading="lazy"></span>Oimex Electrode Ltd.</a></div></div></article>
+      <article class="mg reveal"><div class="mg-ph"><img src="images/rafiq.jpg" alt="Rafiquzzaman Bhuiyan" loading="lazy" style="object-position:50% 10%"></div><div><div class="role">CEO, Ceramic Tiles Division</div><h3>Rafiquzzaman Bhuiyan</h3><p>Rafiquzzaman Bhuiyan oversees the ceramic tiles division, bringing deep expertise in industrial manufacturing, plant operations, supply chain coordination, and market expansion. He plays a key role in scaling the group's ceramic manufacturing platform.</p><div class="mg-cos"><a class="mg-co" href="https://fuwangceramic.com" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="images/co/fuwang.png" alt="" loading="lazy"></span>Fu-Wang Ceramic Industry Ltd.</a></div></div></article>
+      <article class="mg reveal"><div class="mg-ph"><img src="images/natarajan.jpg" alt="Dr. M. S. Natarajan" loading="lazy" style="object-position:50% 12%"></div><div><div class="role">General Manager &ndash; Finance &amp; Operations</div><h3>Dr. M. S. Natarajan</h3><p>Dr. M. S. Natarajan brings more than 38 years of experience in finance, manufacturing and international business across India, the UAE and West Africa. He began his career on the factory floor and went on to senior roles with multinational companies. At ZAD he leads finance and operations end to end, building disciplined systems for growth.</p><p>He holds a PhD, an MBA and an M.Com, and has taught Finance and Operations Management at B-Schools. He brings to ZAD a rare blend of academic rigour and hands-on industry leadership.</p><div class="mg-cos"><a class="mg-co" href="https://zadfood.com" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="images/co/zad.png" alt="" loading="lazy"></span>ZAD Food Industries Co. L.L.C.</a></div></div></article>
+      <article class="mg reveal"><div class="mg-ph"><img src="images/wilma.jpg" alt="Wilma Ignacio" loading="lazy" style="object-position:50% 20%"></div><div><div class="role">Sales Director, Rosemin Beauty</div><h3>Wilma Ignacio</h3><p>Wilma Ignacio is a senior luxury beauty leader with more than 25 years of international experience across perfume, makeup, and skincare. She brings deep expertise in luxury brand strategy, distribution, retail development, and commercial planning, helping Rosemin Beauty expand premium market presence.</p><div class="mg-cos"><a class="mg-co" href="https://www.roseminbeauty.com" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="images/co/rosemin.png" alt="" loading="lazy"></span>Rosemin Beauty</a></div></div></article>
+      <article class="mg reveal"><div class="mg-ph"><img src="images/shahid_a.jpg" alt="Mr. Shahid Ahamed" loading="lazy" style="object-position:50% 10%"></div><div><div class="role">Director, Oimex Electrode Limited</div><h3>Mr. Shahid Ahamed</h3><p>Shahed Ahamed is an accomplished industrialist and business leader known for driving growth, innovation, and operational excellence in the industrial sector through Oimex Electrode Limited. He has built a strong reputation for quality, strategic vision, and sustainable business practices, contributing significantly to industry development and economic progress.</p><div class="mg-cos"><a class="mg-co" href="https://www.oimexelectrodes.com" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="images/co/oimex.png" alt="" loading="lazy"></span>Oimex Electrode Ltd.</a></div></div></article>
+      <article class="mg reveal"><div class="mg-ph"><img src="images/shahid_k.jpg" alt="Shahid Nawaz Khan" loading="lazy" style="object-position:50% 20%"></div><div><div class="role">Group Advisor</div><h3>Shahid Nawaz Khan</h3><p>Shahid N. Khan is a UK-qualified business leader with over 30 years of global experience in multinational and regional corporations. He has a strong track record across FMCG, retail, F&amp;B, and manufacturing sectors. Starting his career at Unilever as a trainee and rising to Vice President at Unilever. He worked in the Middle East and the U.S. He is recognized for driving rapid expansion and business transformation. Since 2000, he has served as CEO for major regional companies in the GCC, including IFFCO, Al Ghanim Industries, Al Homaizi Group, and Al Islami Foods Group. He is currently the Group CEO of ZAD Food Industries Middle East. His leadership excellence earned him the Best CEO Award from the Global Gama Innovation Awards in the UK.</p><div class="mg-cos"><a class="mg-co" href="https://zadfood.com" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="images/co/zad.png" alt="" loading="lazy"></span>ZAD Food Industries Co. L.L.C.</a></div></div></article>
+    </div>
   </div></section>
 </div>
 
@@ -900,9 +950,9 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
    sx:{t:'Financial & Strategic Investments',l:'Industry Platform',d:'JO Investments maintains direct holdings in operating businesses, private equity platforms, and long-term market positions across finance, consumer platforms, technology, and strategic sectors.',c:[['One Bank PLC','','onebank'],['Cheffie','','cheffie'],['Beauty by Bie','','bie']]},
    dc:{t:'Tier-4 Data Centers',l:'Digital Infrastructure',d:'Through Gennext Technologies Ltd. and Meghna Cloud, JO Investments participates in high-value digital infrastructure designed for enterprise-grade resilience, uptime, and cloud readiness.',c:[['Meghna Cloud','A digital infrastructure platform supporting enterprise-grade data center and cloud capacity.','meghna']]}
   };
-  var LINK={saleh:'https://salehsteel.com.bd',onebank:'https://www.onebank.com.bd',bie:'https://beautybybie.com',rosemin:'https://www.roseminbeauty.com',meghna:'https://docs.meghnacloud.com'};
+  var LINK={saleh:'https://salehsteel.com.bd',onebank:'https://www.onebank.com.bd',bie:'https://beautybybie.com',rosemin:'https://www.roseminbeauty.com',meghna:'https://docs.meghnacloud.com','ZAD Food Industries Co. L.L.C.':'https://zadfood.com','Fu-Wang Ceramic Industry Ltd.':'https://fuwangceramic.com','Oimex Electrode Ltd.':'https://www.oimexelectrodes.com','Cheffie':'https://cheffie.co.uk'};
   function coCard(c){var lg=c[2]?'<img src="images/co/'+c[2]+'.png" alt="'+esc(c[0])+' logo" loading="lazy">':'<span class="mono">'+c[0].split(' ').slice(0,2).map(function(w){return w[0]}).join('')+'</span>';
-    var u=c[2]&&LINK[c[2]];return '<'+(u?'a href="'+u+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c[0])+' website (opens in a new tab)"':'div')+' class="co'+(u?' lk':'')+'"><div class="lg">'+lg+'</div><h4>'+esc(c[0])+'</h4><p>'+esc(c[1]||'Part of the group portfolio.')+'</p>'+(u?'<span class="vs">Visit website <i>&nearr;</i></span>':'')+'</'+(u?'a':'div')+'>'}
+    var u=LINK[c[0]]||(c[2]&&LINK[c[2]]);return '<'+(u?'a href="'+u+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c[0])+' website (opens in a new tab)"':'div')+' class="co'+(u?' lk':'')+'"><div class="lg">'+lg+'</div><h4>'+esc(c[0])+'</h4><p>'+esc(c[1]||'Part of the group portfolio.')+'</p>'+(u?'<span class="vs">Visit website <i>&nearr;</i></span>':'')+'</'+(u?'a':'div')+'>'}
   (function(){
     var host=document.getElementById('plat'),jump=document.getElementById('jump'),h='',j='',bt='';
     S.forEach(function(x,i){var k=x[2],d=D[k],n=d.c.length,dk=i%2===0,al=(i%4>=2)?' alt':'',nn='0'+(i+1);
@@ -911,7 +961,7 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
       h+='<section class="in-s '+(dk?'hx-dark':'light')+al+'" id="p-'+k+'"><div class="in-bg" style="background-image:url(images/'+k+'.jpg)" aria-hidden="true"></div><div class="wrap"><div class="in-two'+(i%2?' flip':'')+'">'
        +'<div class="in-side"><span class="in-big" aria-hidden="true">'+nn+'</span><div class="in-ph reveal"><i class="in-ring"></i><div class="in-frame"><img src="images/'+k+'.jpg" alt="'+esc(d.t)+' photo" width="800" height="686" loading="lazy"><span class="lab">'+esc(x[0])+'</span></div></div></div>'
        +'<div class="in-main"><div class="reveal"><div class="eyebrow">'+esc(d.l)+'</div><h2>'+esc(d.t)+'</h2><p class="lede">'+esc(d.d)+'</p><div class="in-chips"><span>'+n+(n>1?' companies':' company')+'</span><span class="r">Sector platform</span></div><a class="hx-btn '+(dk?'solid':'navy')+'" href="#industry-'+k+'">Explore sector <i>&rarr;</i></a></div>'
-       +'<div class="in-ch reveal">Companies in this platform</div><div class="in-cos">'+d.c.map(function(c){var lg=c[2]?'<img src="images/co/'+c[2]+'.png" alt="'+esc(c[0])+' logo" loading="lazy">':'<span class="mono">'+c[0].split(" ").slice(0,2).map(function(w){return w[0]}).join("")+'</span>';var u=c[2]&&LINK[c[2]];return '<'+(u?'a href="'+u+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c[0])+' website (opens in a new tab)"':'div')+' class="in-co reveal'+(u?' lk':'')+'"><div class="lg">'+lg+'</div><div><h4>'+esc(c[0])+'</h4><p>'+esc(c[1]||'Part of the group portfolio.')+'</p></div>'+(u?'<span class="vs">Visit website <i>&nearr;</i></span>':'')+'</'+(u?'a':'div')+'>'}).join('')+'</div></div></div></div></section>'});
+       +'<div class="in-ch reveal">Companies in this platform</div><div class="in-cos">'+d.c.map(function(c){var lg=c[2]?'<img src="images/co/'+c[2]+'.png" alt="'+esc(c[0])+' logo" loading="lazy">':'<span class="mono">'+c[0].split(" ").slice(0,2).map(function(w){return w[0]}).join("")+'</span>';var u=LINK[c[0]]||(c[2]&&LINK[c[2]]);return '<'+(u?'a href="'+u+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c[0])+' website (opens in a new tab)"':'div')+' class="in-co reveal'+(u?' lk':'')+'"><div class="lg">'+lg+'</div><div><h4>'+esc(c[0])+'</h4><p>'+esc(c[1]||'Part of the group portfolio.')+'</p></div>'+(u?'<span class="vs">Visit website <i>&nearr;</i></span>':'')+'</'+(u?'a':'div')+'>'}).join('')+'</div></div></div></div></section>'});
     document.getElementById('bento').innerHTML=bt;
     document.getElementById('bento').onclick=function(e){var b=e.target.closest('button');if(!b)return;var el=document.getElementById('p-'+b.dataset.k);if(el)el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})};
     host.innerHTML=h;jump.innerHTML=j;
@@ -975,7 +1025,7 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
   (function(){
     var home=document.getElementById('v-home'),hero=document.getElementById('hxhero'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
     var m='';S.forEach(function(x){m+='<span>'+esc(x[0])+'</span>'});
-    document.getElementById('hxm1').innerHTML=m+m;var mr='';S.slice().reverse().forEach(function(x){mr+='<span>'+esc(x[0])+'</span>'});document.getElementById('hxm2').innerHTML=mr+mr;
+    document.getElementById('hxm1').innerHTML=m+m;
     var pan=document.getElementById('hxpan'),ph='';
     S.forEach(function(x,i){var d=D[x[2]];ph+='<a class="hx-p'+(i?'':' on')+'" href="#industry-'+x[2]+'"><img src="images/'+x[2]+'.jpg" alt="" width="800" height="686" loading="lazy"><span class="n">0'+(i+1)+'</span><span class="hx-vl">'+esc(x[0])+'</span><div class="hx-pc"><div class="eyebrow">'+esc(d.l)+'</div><h3>'+esc(d.t)+'</h3><p>'+esc(d.d)+'</p><span class="hx-go">Explore platform &rarr;</span></div></a>'});
     pan.innerHTML=ph;var ps=[].slice.call(pan.children);
@@ -1010,7 +1060,7 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
   /* home v3 */
   (function(){
     var home=document.getElementById('v-home'),hero=document.getElementById('hxhero'),cp=hero.querySelector('.hx-copy'),st=hero.querySelector('.hx-stack');
-    [['hxr1',0],['hxr2',1]].forEach(function(r){var arr=S.slice();if(r[1])arr.reverse();var h='';arr.forEach(function(x){h+='<figure><img src="images/'+x[2]+'.jpg" alt="" width="400" height="343" loading="lazy"><figcaption>'+esc(x[0])+'</figcaption></figure>'});document.getElementById(r[0]).innerHTML=h+h});
+    [['hxr1',0]].forEach(function(r){var arr=S.slice();if(r[1])arr.reverse();var h='';arr.forEach(function(x){h+='<figure><img src="images/'+x[2]+'.jpg" alt="" width="400" height="343" loading="lazy"><figcaption>'+esc(x[0])+'</figcaption></figure>'});document.getElementById(r[0]).innerHTML=h+h});
     setTimeout(function(){hero.style.removeProperty('--ds');var i=document.getElementById('intro');if(i)i.remove()},5200);
     if(!rm){
       addEventListener('scroll',function(){if(!home.classList.contains('on'))return;var y=scrollY;if(y>1100)return;cp.style.transform='translateY('+(y*.14).toFixed(1)+'px)';cp.style.opacity=Math.max(0,1-y/760).toFixed(2);st.style.transform='translateY('+(y*.07).toFixed(1)+'px)'},{passive:true});
@@ -1019,6 +1069,20 @@ a.lk:focus-visible{outline:2px solid var(--red);outline-offset:3px}
   })();
   document.getElementById('menu').onclick=function(e){e.stopPropagation();var o=document.getElementById('links').classList.toggle('open');this.setAttribute('aria-expanded',o)};
   document.addEventListener('click',function(e){var l=document.getElementById('links');if(l.classList.contains('open')&&!e.target.closest('nav')){l.classList.remove('open');document.getElementById('menu').setAttribute('aria-expanded','false')}});
+
+  (function(){
+    var m=document.getElementById('ddm'),li=m.parentNode,bt=li.querySelector('.dd-t'),h='';
+    S.forEach(function(x,i){h+='<a href="#industry-'+x[2]+'"><b>0'+(i+1)+'</b>'+esc(x[0])+'</a>'});
+    m.innerHTML=h;
+    var T,desk=function(){return window.innerWidth>820};
+    function op(v){li.classList.toggle('open',v);bt.setAttribute('aria-expanded',v)}
+    li.addEventListener('mouseenter',function(){if(desk()){clearTimeout(T);op(true)}});
+    li.addEventListener('mouseleave',function(){if(desk()){T=setTimeout(function(){op(false)},160)}});
+    li.addEventListener('focusin',function(){if(desk())op(true)});
+    li.addEventListener('focusout',function(e){if(desk()&&!li.contains(e.relatedTarget))op(false)});
+    bt.addEventListener('click',function(e){e.stopPropagation();op(!li.classList.contains('open'))});
+    m.addEventListener('click',function(e){if(e.target.closest('a')){op(false);if(document.activeElement)document.activeElement.blur()}});
+  })();
   addEventListener('hashchange',route);route();
 })();
 </script>
